@@ -10,12 +10,12 @@
 
 | STT | Họ và Tên | MSSV | Email | Đóng góp |
 |-----|-----------|------|-------|----------|
-| 1 | Nguyễn Văn A | 20IT001 | a@example.com | ... |
-| 2 | Trần Thị B | 20IT002 | b@example.com | ... |
-| 3 | Lê Văn C | 20IT003 | c@example.com | ... |
+| 1 | Đào Ngọc Sơn | B22DCCN689 | a@example.com | ... |
+| 2 | Nguyễn Văn Tiến | B22DCCN725 | b@example.com | ... |
+| 3 | Ngô Hồng Phúc | B22CCCN629 | c@example.com | ... |
 
-**Tên nhóm:** Nhóm 01 – Lập trình mạng  
-**Chủ đề đã đăng ký:** (…)
+**Tên nhóm:** Nhóm 19 – Lập trình mạng  
+**Chủ đề đã đăng ký:** Chat Application Real-time
 
 ---
 
@@ -45,10 +45,10 @@ client  <-->  server  <-->  (database / service nếu có)
 
 | Thành phần | Công nghệ | Ghi chú |
 |------------|-----------|---------|
-| Server | Python 3.11 + Flask | REST API |
-| Client | Node.js 20 + Axios | Giao tiếp HTTP |
-| Database | SQLite | Lưu trữ dữ liệu tạm thời |
-| Triển khai | Docker | (nếu có) |
+| Server | Java JDK 23 + Spring Boot | REST API |
+| Client | Reactjs + Axios | Giao tiếp HTTP |
+| Database | Postgresql | Lưu trữ dữ thông tin user và message |
+| Triển khai | Docker | Cài đặt image Redis |
 
 ---
 

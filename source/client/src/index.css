@@ -19,3 +19,48 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+/* Comment out or remove this line that's causing the error */
+/* background-image: url('/chat-bg.png'); */
+
+@layer components {
+  .animate-fadeIn {
+    @apply opacity-0 animate-[fadeIn_0.3s_ease-in-out_forwards];
+  }
+  
+  .animate-slideInLeft {
+    @apply translate-x-[-20px] animate-[slideIn_0.3s_ease-out_forwards];
+  }
+  
+  .animate-slideInRight {
+    @apply translate-x-[20px] animate-[slideIn_0.3s_ease-out_forwards];
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(var(--tw-translate-x)); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

@@ -12,6 +12,7 @@ const Dashboard = () => {
 	const [users, setUsers] = useState([])
 	const [socket, setSocket] = useState(null)
 	const messageRef = useRef(null)
+	const [activeChatId, setActiveChatId] = useState(null)
 
 	// useEffect(() => {
 	// 	setSocket(io('http://localhost:8080'))
@@ -99,13 +100,12 @@ const Dashboard = () => {
 	}
 
 	return (
-		<div className="flex h-screen overflow-hidden">
+		<div className="flex h-screen bg-[#f0f2f5]">
 			<Sidebar
 				user={user}
 				conversations={conversations}
 				onSelectChat={(chat) => fetchMessages(chat.conversationId, chat.user)}
 			/>
-
 			<ChatArea
 				messages={messages?.messages}
 				currentUser={user}

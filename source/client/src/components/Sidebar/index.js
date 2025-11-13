@@ -6,8 +6,6 @@ const Sidebar = ({ user, conversations = [], onSelectChat, activeChat }) => {
     const [searchQuery, setSearchQuery] = useState('')
     const [searchResults, setSearchResults] = useState([])
     const [activeTab, setActiveTab] = useState('chats')
-    const [page, setPage] = useState(0)
-    const [size] = useState(10)
 
     const SidebarIcon = ({ icon, isActive, badge, onClick }) => (
         <div
@@ -29,63 +27,119 @@ const Sidebar = ({ user, conversations = [], onSelectChat, activeChat }) => {
         </div>
     )
 
-    // Update search function with correct params
     useEffect(() => {
         const searchUsers = async () => {
             if (searchQuery.trim()) {
                 try {
-                    const response = await axios.get(`http://localhost:8080/api/v1/user/find-user`, {
-                        params: {
-                            username: searchQuery
-                        },
+                    const response = await axios.get(`http://localhost:8080/api/v1/message/keyword/paging`, {
+                        params: { keyword: searchQuery },
                         withCredentials: true
-                    });
-                    if (response.data.status === 'SUCCESS') {
-                        setSearchResults(response.data.data);
+                    })
+
+                    // Safely extract content array
+                    const content = response.data?.data?.content
+                    if (Array.isArray(content)) {
+                        setSearchResults(content)
+                    } else {
+                        setSearchResults([])
                     }
                 } catch (error) {
-                    console.error('Search failed:', error);
+                    console.error('Search failed:', error)
+                    setSearchResults([])
                 }
             } else {
-                setSearchResults([]);
+                setSearchResults([])
             }
-        };
+        }
 
-        const timeoutId = setTimeout(searchUsers, 200);
-        return () => clearTimeout(timeoutId);
-    }, [searchQuery]);
+        const timeoutId = setTimeout(searchUsers, 200)
+        return () => clearTimeout(timeoutId)
+    }, [searchQuery])
 
     return (
         <div className="flex h-screen">
             {/* Left Sidebar - Icons */}
             <div className="w-[72px] bg-gray-50 border-r border-gray-200 py-4 flex flex-col items-center">
-                <div className="mb-6">
+                <div className="mb-6 flex flex-col items-center">
                     <img
-                        src={user?.avatar || Img1}
+                        src={user?.avatarUrl || Img1}
                         className="w-12 h-12 rounded-full border-2 border-white shadow-lg"
                         alt="profile"
                     />
+                    <p className="mt-2 text-sm font-medium text-gray-800 text-center">{user?.username}</p>
                 </div>
 
                 <div className="space-y-4">
+                    {/* Chat cá nhân */}
                     <SidebarIcon
-                        icon={<svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-4l-4 4z" />
-                        </svg>}
-                        isActive={activeTab === 'chats'}
-                        badge="3"
-                        onClick={() => setActiveTab('chats')}
+                        icon={
+                            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4z"
+                                />
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M6 20c0-2.21 2.686-4 6-4s6 1.79 6 4"
+                                />
+                            </svg>
+
+                        }
+                        isActive={activeTab === 'personal'}
+                        onClick={() => setActiveTab('personal')}
                     />
-                    {/* Add Phone Call Icon */}
+
+                    {/* Chat nhóm */}
                     <SidebarIcon
-                        icon={<svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                        </svg>}
-                        isActive={activeTab === 'calls'}
-                        badge="3"
-                        onClick={() => setActiveTab('calls')}
+                        icon={
+                            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M12 11a3 3 0 100-6 3 3 0 000 6z"
+                                />
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M6 21v-1a4 4 0 014-4h4a4 4 0 014 4v1"
+                                />
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M5 9a3 3 0 116 0 3 3 0 01-6 0z"
+                                />
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M3 21v-1a4 4 0 014-4"
+                                />
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M19 9a3 3 0 11-6 0 3 3 0 016 0z"
+                                />
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M21 21v-1a4 4 0 00-4-4"
+                                />
+                            </svg>
+
+                        }
+                        isActive={activeTab === 'room'}
+                        onClick={() => setActiveTab('room')}
                     />
+
                 </div>
 
                 <div className="mt-auto">
@@ -119,44 +173,42 @@ const Sidebar = ({ user, conversations = [], onSelectChat, activeChat }) => {
 
                 {/* Chat List - Show search results if searching, otherwise show conversations */}
                 <div className="flex-1 overflow-y-auto">
-                    {searchQuery ? (
-                        searchResults.map((user) => (
+                    {searchQuery && Array.isArray(searchResults) && searchResults.length > 0 ? (
+                        searchResults.map((lastMessage) => (
                             <div
-                                key={user.id}
-                                onClick={() => onSelectChat(user)}
+                                key={lastMessage.id}
+                                onClick={() => onSelectChat(lastMessage.senderId)}
                                 className="flex items-center p-3 cursor-pointer hover:bg-gray-50"
                             >
                                 <div className="relative">
                                     <img
-                                        src={user.avatarUrl || Img1}
+                                        src={lastMessage.senderAvatar || Img1}
                                         className="w-10 h-10 rounded-full"
                                         alt=""
                                     />
                                 </div>
                                 <div className="ml-3 flex flex-col">
                                     <span className="font-medium text-gray-900 text-sm">
-                                        {user.username}
+                                        {lastMessage.senderName}
                                     </span>
                                     <span className="text-xs text-gray-500">
-                                        {user.roles?.[0]?.name || 'USER'}
+                                        {lastMessage.content || 'Click to start chat'}
                                     </span>
                                 </div>
                             </div>
                         ))
+                    ) : searchQuery ? (
+                        <div className="p-4 text-center text-gray-400">No users found</div>
                     ) : (
                         conversations.map((chat, idx) => (
                             <div
                                 key={idx}
-                                onClick={() => onSelectChat(chat)}
-                                className={`flex items-center p-3 cursor-pointer
-                                      hover:bg-gray-50 transition-colors duration-150
-                                      ${activeChat?.id === chat.id ? 'bg-blue-50' : ''}`}
+                                onClick={() => onSelectChat(chat.id)}
+                                className={`flex items-center p-3 cursor-pointer hover:bg-gray-50 transition-colors duration-150 ${activeChat?.id === chat.id ? 'bg-blue-50' : ''}`}
                             >
                                 <div className="relative">
                                     <img src={chat.avatar || Img1} className="w-10 h-10 rounded-full" alt="" />
-                                    <div className={`absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 
-                                              border-2 border-white rounded-full
-                                              ${chat.online ? 'bg-green-500' : 'bg-gray-300'}`} />
+                                    <div className={`absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 border-2 border-white rounded-full ${chat.online ? 'bg-green-500' : 'bg-gray-300'}`} />
                                 </div>
                                 <div className="ml-3 flex-1 min-w-0">
                                     <div className="flex items-center justify-between">

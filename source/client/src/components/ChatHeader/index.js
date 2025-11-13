@@ -5,9 +5,9 @@ const ChatHeader = ({ receiver }) => {
     return (
         <div className="h-[60px] bg-[#f0f2f5] flex items-center justify-between px-4 border-l border-[#d1d7db]">
             <div className="flex items-center">
-                <img src={receiver?.avatar || Img1} className="w-10 h-10 rounded-full" alt="" />
+                <img src={receiver?.avatarUrl || Img1} className="w-10 h-10 rounded-full" alt="" />
                 <div className="ml-4">
-                    <div className="font-medium text-[#111b21]">{receiver?.fullName || 'Select a chat'}</div>
+                    <div className="font-medium text-[#111b21]">{receiver?.username || 'Select a chat'}</div>
                     <div className="text-sm text-[#667781]">online</div>
                 </div>
             </div>

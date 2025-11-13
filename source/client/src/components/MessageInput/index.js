@@ -4,7 +4,11 @@ const MessageInput = ({ onSendMessage }) => {
     const [message, setMessage] = useState('')
 
     const handleSubmit = () => {
+        console.log('handleSubmit called, message:', message)
+        console.log('onSendMessage:', onSendMessage)
+
         if (message.trim()) {
+            console.log('Calling onSendMessage with:', message)
             onSendMessage(message)
             setMessage('')
         }
@@ -24,14 +28,23 @@ const MessageInput = ({ onSendMessage }) => {
                     type="text"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    onKeyPress={(e) => e.key === 'Enter' && handleSubmit()}
+                    onKeyDown={(e) => {
+                        console.log('Key pressed:', e.key)
+                        if (e.key === 'Enter') {
+                            e.preventDefault()
+                            handleSubmit()
+                        }
+                    }}
                     placeholder="Type a message"
                     className="w-full outline-none text-[#111b21]"
                 />
             </div>
 
             <button
-                onClick={handleSubmit}
+                onClick={() => {
+                    console.log('Send button clicked')
+                    handleSubmit()
+                }}
                 className="p-2 text-[#54656f] hover:bg-[#e9edef] rounded-full"
             >
                 <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M1.101 21.757L23.8 12.028 1.101 2.3l.011 7.912 13.623 1.816-13.623 1.817-.011 7.912z"></path></svg>

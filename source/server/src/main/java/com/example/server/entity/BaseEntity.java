@@ -1,4 +1,4 @@
-package com.example.server.entity;
+package com.example.server.Entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;

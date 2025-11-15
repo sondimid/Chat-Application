@@ -3,6 +3,7 @@ import Button from "../../components/Button"
 import Input from "../../components/Input"
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
+import { useAuth } from '../../App'
 
 const Form = ({
     isSignInPage = true,
@@ -15,19 +16,43 @@ const Form = ({
         password: ''
     })
     const navigate = useNavigate()
+    const { login } = useAuth()
 
     const handleSubmit = async (e) => {
         e.preventDefault()
         try {
-            const res = await axios.post(
-                `http://localhost:8080/api/v1/user/${isSignInPage ? 'login' : 'register'}`,
-                data, {withCredentials: true})
-            const resData = res.data
-            if (resData.status === 'SUCCESS') {
-                navigate('/')
+            if (isSignInPage) {
+                // Sử dụng login từ context
+                const success = await login(data)
+                if (success) {
+                    navigate('/', { replace: true })
+                } else {
+                    alert('Login failed')
+                }
+            } else {
+                // Register
+                const res = await axios.post(
+                    `http://localhost:8080/api/v1/user/register`,
+                    data,
+                    { withCredentials: true }
+                )
+                const resData = res.data
+                console.log('Response data:', resData)
+
+                if (resData.status === 'SUCCESS') {
+                    // Sau khi register thành công, tự động login
+                    const loginSuccess = await login(data)
+                    if (loginSuccess) {
+                        navigate('/', { replace: true })
+                    }
+                } else {
+                    console.warn('Status không phải SUCCESS:', resData.status)
+                    alert(resData.message || 'Registration failed')
+                }
             }
         } catch (err) {
-            alert(err.response.data.message)
+            console.error('Error:', err)
+            alert(err.response?.data?.message || err.message || 'Có lỗi xảy ra')
         }
     }
     return (

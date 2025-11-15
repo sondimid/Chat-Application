@@ -7,10 +7,17 @@ const MessageInput = ({ onSendMessage }) => {
         console.log('handleSubmit called, message:', message)
         console.log('onSendMessage:', onSendMessage)
 
+        if (!onSendMessage) {
+            console.error('onSendMessage is not provided!')
+            return
+        }
+
         if (message.trim()) {
             console.log('Calling onSendMessage with:', message)
             onSendMessage(message)
             setMessage('')
+        } else {
+            console.warn('Message is empty, not sending')
         }
     }
 

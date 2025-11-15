@@ -2,13 +2,31 @@ import React from 'react'
 import Img1 from '../../assets/img1.jpg'
 
 const ChatHeader = ({ receiver }) => {
+    const displayName = receiver?.name || receiver?.roomName || receiver?.username || receiver?.fullName || 'Select a chat'
+    const isRoom = !!(receiver?.name || receiver?.roomName)
+    
     return (
         <div className="h-[60px] bg-[#f0f2f5] flex items-center justify-between px-4 border-l border-[#d1d7db]">
             <div className="flex items-center">
-                <img src={receiver?.avatarUrl || Img1} className="w-10 h-10 rounded-full" alt="" />
+                {isRoom ? (
+                    <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                        <svg className="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 11a3 3 0 100-6 3 3 0 000 6z" />
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 21v-1a4 4 0 014-4h4a4 4 0 014 4v1" />
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 9a3 3 0 116 0 3 3 0 01-6 0z" />
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 21v-1a4 4 0 014-4" />
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21v-1a4 4 0 00-4-4" />
+                        </svg>
+                    </div>
+                ) : (
+                    <img src={receiver?.avatarUrl || Img1} className="w-10 h-10 rounded-full" alt="" />
+                )}
                 <div className="ml-4">
-                    <div className="font-medium text-[#111b21]">{receiver?.username || 'Select a chat'}</div>
-                    <div className="text-sm text-[#667781]">online</div>
+                    <div className="font-medium text-[#111b21]">{displayName}</div>
+                    <div className="text-sm text-[#667781]">
+                        {isRoom ? (receiver?.memberCount ? `${receiver.memberCount} members` : 'Group chat') : 'online'}
+                    </div>
                 </div>
             </div>
 

@@ -5,7 +5,7 @@ import MessageInput from '../MessageInput'
 import ChatHeader from '../ChatHeader'
 import MessageBubble from '../MessageBubble'
 
-const ChatArea = ({ messages, currentUser, receiver, onSendMessage, onOpenSidebar }) => {
+const ChatArea = ({ messages, currentUser, receiver, onSendMessage, onOpenSidebar, isGroupChat = false }) => {
     const messagesEndRef = useRef(null)
 
     const scrollToBottom = () => {
@@ -52,18 +52,24 @@ const ChatArea = ({ messages, currentUser, receiver, onSendMessage, onOpenSideba
                                     <p className="text-sm">Start the conversation!</p>
                                 </div>
                             )}
-                            {messages?.map((msg, idx) => (
-                                <div
-                                    key={idx}
-                                    className={`animate-slideIn ${idx % 2 === 0 ? 'animate-slideInLeft' : 'animate-slideInRight'}`}
-                                >
-                                    <MessageBubble
-                                        message={msg.text}
-                                        time={msg.time || "12:45"}
-                                        isSender={msg.senderId === currentUser?.id}
-                                    />
-                                </div>
-                            ))}
+                            {messages?.map((msg, idx) => {
+                                const isSender = msg.senderId === currentUser?.id
+                                return (
+                                    <div
+                                        key={idx}
+                                        className={`animate-slideIn ${idx % 2 === 0 ? 'animate-slideInLeft' : 'animate-slideInRight'}`}
+                                    >
+                                        <MessageBubble
+                                            message={msg.text}
+                                            time={msg.time || "12:45"}
+                                            isSender={isSender}
+                                            isGroupChat={isGroupChat}
+                                            senderName={isGroupChat && !isSender ? (msg.senderName || 'Unknown') : ''}
+                                            senderAvatar={isGroupChat && !isSender ? (msg.senderAvatar || null) : null}
+                                        />
+                                    </div>
+                                )
+                            })}
                             <div ref={messagesEndRef} />
                         </div>
                     </div>

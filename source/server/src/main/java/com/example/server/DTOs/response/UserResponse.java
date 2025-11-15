@@ -1,4 +1,24 @@
-package com.example.server.dto.response;
+package com.example.server.DTOs.response;
 
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+
+import java.util.Set;
+
+@Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class UserResponse {
+    private Long id;
+
+    private String username;
+
+    private String avatarUrl;
+
+    private Set<RoleResponse> roles;
 }

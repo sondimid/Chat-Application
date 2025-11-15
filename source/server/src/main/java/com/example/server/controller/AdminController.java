@@ -1,8 +1,8 @@
-package com.example.server.Controller;
+package com.example.server.controller;
 
-import com.example.server.DTOs.Response.ResponseUtil;
-import com.example.server.Enums.Message;
-import com.example.server.Service.AdminUserService;
+import com.example.server.DTOs.response.ResponseUtil;
+import com.example.server.enums.Message;
+import com.example.server.service.AdminUserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

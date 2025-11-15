@@ -1,10 +1,10 @@
-package com.example.server.Controller;
+package com.example.server.controller;
 
-import com.example.server.DTOs.Request.CreateInvitationReq;
-import com.example.server.DTOs.Request.ResponseInvitationReq;
-import com.example.server.DTOs.Response.ResponseUtil;
-import com.example.server.Enums.Message;
-import com.example.server.Service.InvitationService;
+import com.example.server.DTOs.request.CreateInvitationReq;
+import com.example.server.DTOs.request.ResponseInvitationReq;
+import com.example.server.DTOs.response.ResponseUtil;
+import com.example.server.enums.Message;
+import com.example.server.service.InvitationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;

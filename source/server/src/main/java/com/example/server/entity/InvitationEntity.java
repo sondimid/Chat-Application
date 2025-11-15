@@ -1,6 +1,6 @@
-package com.example.server.Entity;
+package com.example.server.entity;
 
-import com.example.server.Enums.RequestStatus;
+import com.example.server.enums.RequestStatus;
 import jakarta.persistence.*;
 import lombok.*;
 

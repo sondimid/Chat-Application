@@ -1,12 +1,12 @@
-package com.example.server.Controller;
+package com.example.server.controller;
 
-import com.example.server.DTOs.Request.CreateImageReq;
-import com.example.server.DTOs.Request.ChangePasswordUserReq;
-import com.example.server.DTOs.Request.CreateUserReq;
-import com.example.server.DTOs.Request.LoginUserReq;
-import com.example.server.DTOs.Response.ResponseUtil;
-import com.example.server.Enums.Message;
-import com.example.server.Service.UserService;
+import com.example.server.DTOs.request.CreateImageReq;
+import com.example.server.DTOs.request.ChangePasswordUserReq;
+import com.example.server.DTOs.request.CreateUserReq;
+import com.example.server.DTOs.request.LoginUserReq;
+import com.example.server.DTOs.response.ResponseUtil;
+import com.example.server.enums.Message;
+import com.example.server.service.UserService;
 import com.nimbusds.jose.JOSEException;
 import com.nimbusds.jose.KeyLengthException;
 import jakarta.servlet.http.HttpServletRequest;

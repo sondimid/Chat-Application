@@ -1,6 +1,6 @@
-package com.example.server.Entity;
+package com.example.server.entity;
 
-import com.example.server.Enums.MessageType;
+import com.example.server.enums.MessageType;
 import jakarta.persistence.*;
 import lombok.*;
 

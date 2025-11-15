@@ -1,15 +1,15 @@
 package com.example.server.config;
 
-import com.example.server.Entity.PermissionEntity;
-import com.example.server.Entity.RoleEntity;
-import com.example.server.Entity.UserEntity;
-import com.example.server.Enums.Permission;
-import com.example.server.Enums.Role;
-import com.example.server.Exception.ErrorCode;
-import com.example.server.Exception.ResourceNotFoundException;
-import com.example.server.Repository.PermissionRepository;
-import com.example.server.Repository.RoleRepository;
-import com.example.server.Repository.UserRepository;
+import com.example.server.entity.PermissionEntity;
+import com.example.server.entity.RoleEntity;
+import com.example.server.entity.UserEntity;
+import com.example.server.enums.Permission;
+import com.example.server.enums.Role;
+import com.example.server.exception.ErrorCode;
+import com.example.server.exception.ResourceNotFoundException;
+import com.example.server.repository.PermissionRepository;
+import com.example.server.repository.RoleRepository;
+import com.example.server.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationRunner;

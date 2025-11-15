@@ -1,9 +1,9 @@
-package com.example.server.Controller;
+package com.example.server.controller;
 
-import com.example.server.DTOs.Request.CreateRoleReq;
-import com.example.server.DTOs.Response.ResponseUtil;
-import com.example.server.Enums.Message;
-import com.example.server.Service.RoleService;
+import com.example.server.DTOs.request.CreateRoleReq;
+import com.example.server.DTOs.response.ResponseUtil;
+import com.example.server.enums.Message;
+import com.example.server.service.RoleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;

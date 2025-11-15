@@ -1,8 +1,8 @@
-package com.example.server.Controller;
+package com.example.server.controller;
 
-import com.example.server.DTOs.Request.CreateMessageReq;
-import com.example.server.Entity.UserEntity;
-import com.example.server.Service.MessageService;
+import com.example.server.DTOs.request.CreateMessageReq;
+import com.example.server.entity.UserEntity;
+import com.example.server.service.MessageService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.messaging.handler.annotation.MessageMapping;

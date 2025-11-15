@@ -1,9 +1,9 @@
-package com.example.server.Controller;
+package com.example.server.controller;
 
-import com.example.server.DTOs.Request.CreateRoomReq;
-import com.example.server.DTOs.Response.ResponseUtil;
-import com.example.server.Enums.Message;
-import com.example.server.Service.RoomService;
+import com.example.server.DTOs.request.CreateRoomReq;
+import com.example.server.DTOs.response.ResponseUtil;
+import com.example.server.enums.Message;
+import com.example.server.service.RoomService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;

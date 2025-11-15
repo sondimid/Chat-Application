@@ -8,56 +8,61 @@ const PersonalChat = ({ user, activeChat, stompClient }) => {
 	const activeChatRef = useRef(null)
 	const subscriptionRef = useRef(null)
 
-	// Update activeChatRef for latest value
-	useEffect(() => {
-		activeChatRef.current = activeChat
-	}, [activeChat])
+	// Update refs
+	useEffect(() => { activeChatRef.current = activeChat }, [activeChat])
+	useEffect(() => { messagesRef.current = messages }, [messages])
 
+	// Subscribe to /user/queue/messages once after connect
 	useEffect(() => {
-		messagesRef.current = messages
-	}, [messages])
+		if (!stompClient || !user?.id) return
 
-	//  Subscribe WebSocket for personal messages
-	useEffect(() => {
-		if (!stompClient || !stompClient.connected || !user?.id) {
-			return
+		if (!stompClient.connected) {
+			// wait until connected
+			const checkConnect = setInterval(() => {
+				if (stompClient.connected) {
+					clearInterval(checkConnect)
+					subscribeToMessages()
+				}
+			}, 100)
+		} else {
+			subscribeToMessages()
 		}
 
-		
+		function subscribeToMessages() {
+			if (subscriptionRef.current) return
 
-		console.log(" Subscribing to personal messages: /queue/user/messages" + user.id)
+			subscriptionRef.current = stompClient.subscribe('/user/queue/messages', frame => {
+				try {
+					const msg = JSON.parse(frame.body)
 
-		const subscription = stompClient.subscribe(`/user/queue/messages`, messageFrame => {
-			try {
-				const receivedMsg = JSON.parse(messageFrame.body)
-
-				setMessages(prev => [
-					...prev,
-					{
-						id: receivedMsg.id || Date.now(),
-						text: receivedMsg.content,
-						senderId: receivedMsg.senderId,
-						time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+					const normalized = {
+						id: msg.id || Date.now(),
+						text: msg.content,
+						senderId: msg.senderId,
+						receiverId: msg.receiverId,
+						time: msg.timestamp
+							? new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+							: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
 					}
-				])
-			} catch (err) {
-				console.error('❌ Failed to parse personal socket message:', err)
-			}
-		})
 
-		subscriptionRef.current = subscription
 
-		// Cleanup when component unmount or stomp disconnect
+					setMessages(prev => [...prev, normalized])
+					
+				} catch (err) {
+					console.error('[PersonalChat] Error parsing message:', err)
+				}
+			})
+		}
+
 		return () => {
 			if (subscriptionRef.current) {
-				console.log("🔌 Unsubscribe personal WS")
 				subscriptionRef.current.unsubscribe()
 				subscriptionRef.current = null
 			}
 		}
-	}, [stompClient?.connected, user?.id])
+	}, [stompClient, user?.id])
 
-	// Load messages when switching chat
+	// Load chat history when active chat changes
 	useEffect(() => {
 		if (!activeChat || activeChat.type === 'room') {
 			setMessages([])
@@ -66,21 +71,24 @@ const PersonalChat = ({ user, activeChat, stompClient }) => {
 
 		const loadMessages = async () => {
 			try {
-				const res = await axios.get(`http://localhost:8080/api/v1/message/user/${activeChat.id}`, {
-					withCredentials: true
-				})
-
-				const data = res.data.data || []
+				const res = await axios.get(
+					`http://localhost:8080/api/v1/message/user/${activeChat.id}`,
+					{ withCredentials: true }
+				)
+				const data = res.data?.data || []
 				const formatted = data.map(msg => ({
 					id: msg.id,
 					text: msg.content,
 					senderId: msg.senderId,
-					time: msg.timestamp || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+					receiverId: msg.receiverId,
+					time: msg.timestamp
+						? new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+						: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
 				}))
-
 				setMessages(formatted)
+				messagesRef.current = formatted
 			} catch (error) {
-				console.error('Failed to load personal messages:', error)
+				console.error('[PersonalChat] Failed to load messages:', error)
 				setMessages([])
 			}
 		}
@@ -88,30 +96,37 @@ const PersonalChat = ({ user, activeChat, stompClient }) => {
 		loadMessages()
 	}, [activeChat?.id])
 
-	const handleSendMessage = async (content) => {
-		const trimmedMessage = content?.trim()
-		if (!trimmedMessage || !activeChat || !user || !stompClient?.connected) return
+	// Send message
+	const handleSendMessage = (content) => {
+		const trimmed = content?.trim()
+		if (!trimmed || !user || !stompClient) return
+
+		const receiverId = activeChatRef.current?.id
+		if (!receiverId) return
+
+		// Optimistic UI update
+		const optimistic = {
+			id: 'temp-' + Date.now(),
+			text: trimmed,
+			senderId: user.id,
+			receiverId,
+			time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+		}
+		setMessages(prev => [...prev, optimistic])
+
+		const payload = {
+			content: trimmed,
+			senderId: user.id,
+			receiverId
+		}
 
 		try {
-			const newMessage = {
-				id: Date.now(),
-				text: trimmedMessage,
-				senderId: user.id,
-				time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-			}
-
-			setMessages(prev => [...prev, newMessage])
-
 			stompClient.publish({
 				destination: '/app/user',
-				body: JSON.stringify({
-					content: trimmedMessage,
-					senderId: user.id,
-					receiverId: activeChat.id
-				})
+				body: JSON.stringify(payload)
 			})
-		} catch (error) {
-			console.error('Failed to send message:', error)
+		} catch (err) {
+			console.error('[PersonalChat] Publish error:', err)
 		}
 	}
 

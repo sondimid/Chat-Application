@@ -20,6 +20,11 @@ const GroupChat = ({ user, activeChat, stompClient, onSelectChat }) => {
 			setMessages([])
 			return
 		}
+		// Hủy subscription cũ trước khi tạo mới
+		if (roomSubscriptionRef.current) {
+			roomSubscriptionRef.current.unsubscribe();
+			roomSubscriptionRef.current = null;
+		}
 
 		const loadMessages = async () => {
 			try {
@@ -97,7 +102,11 @@ const GroupChat = ({ user, activeChat, stompClient, onSelectChat }) => {
 		currentRoomIdRef.current = roomId;
 
 		return () => {
-			console.log(" LEAVE ROOM, still keep subscription until new joins");
+			if (roomSubscriptionRef.current) {
+				roomSubscriptionRef.current.unsubscribe();
+				roomSubscriptionRef.current = null;
+				
+			}
 		};
 	}, [stompClient?.connected, activeChat?.id, user?.id]);
 
@@ -108,10 +117,6 @@ const GroupChat = ({ user, activeChat, stompClient, onSelectChat }) => {
 		}
 
 		try {
-			const tempId = `temp-${Date.now()}-${Math.random()}`;
-
-			// Track this message as pending
-			pendingMessagesRef.current.add(tempId);
 
 			// KHÔNG thêm vào local state ngay lập tức
 			// Chỉ gửi qua WebSocket và đợi nhận lại
@@ -123,7 +128,6 @@ const GroupChat = ({ user, activeChat, stompClient, onSelectChat }) => {
 					roomId: activeChat.id,
 					senderName: user.fullName || user.username,
 					senderAvatar: user.avatarUrl || user.avatar,
-					tempId: tempId // Gửi tempId để tracking
 				})
 			})
 

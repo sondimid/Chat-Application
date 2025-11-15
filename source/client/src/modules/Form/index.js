@@ -34,17 +34,18 @@ const Form = ({
                 const res = await axios.post(
                     `http://localhost:8080/api/v1/user/register`,
                     data,
-                    { withCredentials: true }
                 )
                 const resData = res.data
                 console.log('Response data:', resData)
 
                 if (resData.status === 'SUCCESS') {
-                    // Sau khi register thành công, tự động login
-                    const loginSuccess = await login(data)
-                    if (loginSuccess) {
-                        navigate('/', { replace: true })
-                    }
+                    alert('Registration successful')
+                    setData({
+                        username: '',
+                        password: '',
+                        confirmPassword: ''
+                    })
+                    navigate('/users/login', { replace: true })
                 } else {
                     console.warn('Status không phải SUCCESS:', resData.status)
                     alert(resData.message || 'Registration failed')
@@ -61,16 +62,7 @@ const Form = ({
                 <div className="text-4xl font-extrabold mb-2 text-primary drop-shadow">Welcome {isSignInPage && 'Back'}</div>
                 <div className="text-lg font-light mb-10 text-gray-600">{isSignInPage ? 'Sign in to get explored' : 'Sign up to get started'}</div>
                 <form className="flex flex-col items-center w-full" onSubmit={handleSubmit}>
-                    {!isSignInPage && (
-                        <Input
-                            label="Full name"
-                            name="name"
-                            placeholder="Enter your full name"
-                            className="mb-6 w-[90%]"
-                            value={data.fullName}
-                            onChange={(e) => setData({ ...data, fullName: e.target.value })}
-                        />
-                    )}
+                    
                     <Input
                         label="Username"
                         type="username"
@@ -85,10 +77,21 @@ const Form = ({
                         type="password"
                         name="password"
                         placeholder="Enter your Password"
-                        className="mb-10 w-[90%]"
+                        className="mb-6 w-[90%]"
                         value={data.password}
                         onChange={(e) => setData({ ...data, password: e.target.value })}
                     />
+                    {!isSignInPage && (
+                        <Input
+                            label="Confirm Password"
+                            name="name"
+                            type="password"
+                            placeholder="Enter your Password again"
+                            className="mb-10 w-[90%]"
+                            value={data.confirmPassword}
+                            onChange={(e) => setData({ ...data, confirmPassword: e.target.value })}
+                        />
+                    )}
                     <Button
                         label={isSignInPage ? 'Sign in' : 'Sign up'}
                         type='submit'
@@ -99,7 +102,7 @@ const Form = ({
                     {isSignInPage ? "Didn't have an account?" : "Already have an account?"}
                     <span
                         className="text-primary cursor-pointer underline ml-1 hover:text-blue-700 transition"
-                        onClick={() => navigate(`/users/${isSignInPage ? 'sign_up' : 'sign_in'}`)}
+                        onClick={() => navigate(`/users/${isSignInPage ? 'signup' : 'login'}`)}
                     >
                         {isSignInPage ? 'Sign up' : 'Sign in'}
                     </span>

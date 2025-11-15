@@ -24,11 +24,10 @@ const Dashboard = () => {
 			webSocketFactory: () => new SockJS('http://localhost:8080/ws'),
 			withCredentials: true,
 			reconnectDelay: 5000,
+			heartbeatIncoming: 10000,
+			heartbeatOutgoing: 10000,
 			onConnect: () => {
 				console.log('✅ STOMP connected')
-
-				// PersonalChat sẽ tự subscribe riêng
-				// Không cần subscribe ở đây nữa
 			},
 			onDisconnect: () => {
 				console.log('⚠️ STOMP disconnected')

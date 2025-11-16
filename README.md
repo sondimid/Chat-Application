@@ -8,9 +8,9 @@
 
 | STT | Họ và Tên | MSSV | Email | Đóng góp |
 |-----|-----------|------|-------|----------|
-| 1 | Đào Ngọc Sơn | B22DCCN689 | a@example.com | ... |
-| 2 | Nguyễn Văn Tiến | B22DCCN725 | b@example.com | ... |
-| 3 | Ngô Hồng Phúc | B22CCCN629 | c@example.com | ... |
+| 1 | Đào Ngọc Sơn | B22DCCN689 | daongocson12022004@gmail.com | ... |
+| 2 | Nguyễn Văn Tiến | B22DCCN725 | tien041004@gmail.com | ... |
+| 3 | Ngô Hồng Phúc | B22CCCN629 | phuctruykichcf@gmail.com| ... |
 
 **Tên nhóm:** Nhóm 19 – Lập trình mạng  
 **Chủ đề đã đăng ký:** Chat Application Real-time
@@ -79,6 +79,7 @@ cd mid-project-689725629/
 ### 2. Chạy server
 ```bash
 cd source/server
+docker-compose up -d postgres redis
 mvn clean package
 mvn spring-boot:run
 ```

@@ -13,3 +13,4 @@ public interface InvitationRepository extends JpaRepository<InvitationEntity, Lo
 
     Page<InvitationEntity> findAllBySender(UserEntity sender, Pageable pageable);
 }
+

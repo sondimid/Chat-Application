@@ -1,15 +1,18 @@
 # MODULE CLIENT
 
-> 📘 *Sinh viên mô tả phần **client** tại đây. Điền đầy đủ theo framework và bài toán của nhóm.*
-
 ---
 
 ## 🎯 MỤC TIÊU
 
 Client chịu trách nhiệm:
-- Gửi yêu cầu đến server
-- Hiển thị kết quả cho người dùng
-- Cung cấp giao diện tương tác
+
+- Kết nối và duy trì WebSocket với server để nhận/gửi tin nhắn theo thời gian thực.
+
+- Gửi yêu cầu đến server cho các chức năng như đăng nhập, đăng ký, tìm kiếm người dùng, tạo nhóm.
+
+- Hiển thị giao diện cho người dùng: chat cá nhân, chat nhóm, danh sách người dùng.
+
+- Cung cấp trải nghiệm tương tác trực tiếp, cho phép nhắn tin mà không cần reload trang.
 
 ---
 
@@ -17,9 +20,9 @@ Client chịu trách nhiệm:
 
 | Thành phần | Công nghệ |
 |------------|-----------|
-| Ngôn ngữ | Node.js / Python / Java / ... |
-| Thư viện chính | Axios / Requests / ... |
-| Giao thức | HTTP / WebSocket / ... |
+| Ngôn ngữ | Reactjs |
+| Thư viện chính | Axios / STOMP.js / SockJS |
+| Giao thức | HTTP / WebSocket |
 
 ---
 
@@ -27,48 +30,99 @@ Client chịu trách nhiệm:
 
 ### Cài đặt
 ```bash
-# Ví dụ với Node.js
 npm install
-
-# Hoặc với Python
-pip install -r requirements.txt
 ```
 
 ### Chạy chương trình
 ```bash
-# Ví dụ
-node main.js
-# hoặc
-python client.py
+npm start
 ```
 
-### Cấu hình (nếu cần)
+### Cấu hình
 - Server URL: `http://localhost:8080`
-- Có thể thay đổi trong file `config.js` hoặc `.env`
-
 ---
 
 ## 📦 CẤU TRÚC
 ```
-client/
-├── README.md
-├── main.js (hoặc client.py)
-├── config.js
-└── lib/
-    └── helper.js
-```
-
----
-
-## 💡 SỬ DỤNG
-```bash
-# Ví dụ gửi request
-node main.js --input "data"
-```
+client
+├─ .idea
+│  ├─ client.iml
+│  ├─ inspectionProfiles
+│  │  └─ Project_Default.xml
+│  ├─ misc.xml
+│  ├─ modules.xml
+│  ├─ vcs.xml
+│  └─ workspace.xml
+├─ build
+│  ├─ favicon.ico
+│  ├─ manifest.json
+│  └─ robots.txt
+├─ package-lock.json
+├─ package.json
+├─ public
+│  ├─ favicon.ico
+│  ├─ index.html
+│  ├─ manifest.json
+│  └─ robots.txt
+├─ README.md
+├─ src
+│  ├─ App.css
+│  ├─ App.js
+│  ├─ App.test.js
+│  ├─ assets
+│  │  ├─ avatar.svg
+│  │  ├─ chat-bg.png
+│  │  ├─ HD-wallpaper-whatsapp-l-background-doodle-pattern-patterns.jpg
+│  │  ├─ img1.jpg
+│  │  ├─ img2.jpg
+│  │  ├─ img3.jpg
+│  │  ├─ img5.jpg
+│  │  ├─ img6.jpg
+│  │  └─ tutorialsdev.png
+│  ├─ components
+│  │  ├─ Button
+│  │  │  └─ index.js
+│  │  ├─ ChatArea
+│  │  │  └─ index.js
+│  │  ├─ ChatHeader
+│  │  │  └─ index.js
+│  │  ├─ CreateGroupModal
+│  │  │  └─ index.js
+│  │  ├─ HeaderUser
+│  │  │  └─ index.js
+│  │  ├─ Input
+│  │  │  └─ index.js
+│  │  ├─ MessageBubble
+│  │  │  └─ index.js
+│  │  ├─ MessageInput
+│  │  │  └─ index.js
+│  │  ├─ RightSidebar
+│  │  │  └─ index.js
+│  │  └─ Sidebar
+│  │     └─ index.js
+│  ├─ index.css
+│  ├─ index.js
+│  ├─ logo.svg
+│  ├─ modules
+│  │  ├─ Dashboard
+│  │  │  └─ index.js
+│  │  ├─ Form
+│  │  │  └─ index.js
+│  │  ├─ GroupChat
+│  │  │  └─ index.js
+│  │  └─ PersonalChat
+│  │     └─ index.js
+│  ├─ reportWebVitals.js
+│  └─ setupTests.js
+└─ tailwind.config.js
 
 ---
 
 ## 📝 GHI CHÚ
 
 - Đảm bảo server đã chạy trước khi khởi động client
-- Mặc định kết nối đến `localhost:8080`
+- Mặc định kết nối đến `http://localhost:8080`
+```
+
+
+```

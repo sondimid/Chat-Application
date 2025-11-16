@@ -2,6 +2,7 @@ package com.example.server.DTOs.response;
 
 import lombok.*;
 
+import java.util.List;
 import java.util.Set;
 
 @Data
@@ -13,5 +14,5 @@ import java.util.Set;
 public class RoomResponse {
     private Long id;
     private String name;
-    private Set<MessageResponse> messages;
+    private List<MessageResponse> messages;
 }

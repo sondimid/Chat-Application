@@ -5,8 +5,12 @@ import com.example.server.DTOs.request.ChangePasswordUserReq;
 import com.example.server.DTOs.request.CreateUserReq;
 import com.example.server.DTOs.request.LoginUserReq;
 import com.example.server.DTOs.response.ResponseUtil;
+import com.example.server.entity.UserEntity;
 import com.example.server.enums.Message;
+import com.example.server.enums.TokenType;
+import com.example.server.service.JwtService;
 import com.example.server.service.UserService;
+import com.example.server.service.provider.UserProvider;
 import com.nimbusds.jose.JOSEException;
 import com.nimbusds.jose.KeyLengthException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -15,11 +19,13 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.text.ParseException;
+import java.util.Arrays;
 
 @Slf4j
 @RestController
@@ -28,6 +34,8 @@ import java.text.ParseException;
 public class UserController {
 
     private final UserService userService;
+    private final JwtService jwtService;
+    private final UserProvider userProvider;
 
     @PostMapping("/register")
     public Object register(@RequestBody CreateUserReq createUserReq) {
@@ -58,13 +66,13 @@ public class UserController {
         );
     }
 
-    @PreAuthorize("hasAuthority('USER_VIW')")
-    @GetMapping("/user")
+    @PreAuthorize("hasAuthority('USER_VIEW')")
+    @GetMapping("")
     public Object getUser() {
         return ResponseUtil.buildResponse(
                 HttpStatus.OK,
                 Message.GET_SUCCESS,
-                "USER"
+                userService.getUser()
         );
     }
 
@@ -110,5 +118,26 @@ public class UserController {
         );
     }
 
+    @GetMapping("/{id}")
+    public Object getUserById(@PathVariable Long id) {
+        return ResponseUtil.buildResponse(
+                HttpStatus.OK,
+                Message.GET_SUCCESS,
+                userService.getUserById(id)
+        );
+    }
+
+    @PostMapping("/auth")
+    public Object validToken(HttpServletRequest request) {
+        String accessToken = Arrays.stream(request.getCookies()).filter(cookie -> cookie.getName().equals("ACCESS"))
+                .findFirst().orElseThrow(() -> new AccessDeniedException("token not found")).getValue();
+        UserEntity user = userProvider.getByAuthentication();
+
+        return ResponseUtil.buildResponse(
+                HttpStatus.OK,
+                Message.RESPONSE_SUCCESS,
+                jwtService.validateToken(accessToken, TokenType.ACCESS, user)
+        );
+    }
 
 }

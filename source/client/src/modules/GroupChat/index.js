@@ -69,11 +69,11 @@ const GroupChat = ({ user, activeChat, stompClient, onSelectChat }) => {
 		}
 
 		// Hủy sub room cũ
-		if (roomSubscriptionRef.current && currentRoomIdRef.current !== roomId) {
-			console.log("🔌 Unsub old:", currentRoomIdRef.current);
-			roomSubscriptionRef.current.unsubscribe();
-			roomSubscriptionRef.current = null;
-		}
+		// if (roomSubscriptionRef.current && currentRoomIdRef.current !== roomId) {
+		// 	console.log("🔌 Unsub old:", currentRoomIdRef.current);
+		// 	roomSubscriptionRef.current.unsubscribe();
+		// 	roomSubscriptionRef.current = null;
+		// }
 
 		console.log("📨 Subscribing room:", roomId);
 		roomSubscriptionRef.current = stompClient.subscribe(`/topic/${roomId}`, frame => {

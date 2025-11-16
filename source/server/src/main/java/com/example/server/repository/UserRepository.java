@@ -4,6 +4,8 @@ import com.example.server.entity.UserEntity;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -20,4 +22,10 @@ public interface UserRepository extends JpaRepository<UserEntity, Long> {
     boolean existsByUsername(@NotBlank @Min(value = 6, message = "Username is too short") String username);
 
     Set<UserEntity> findByIdIn(@Size(min = 2, message = "Room must have at least 3 users") Set<Long> userIds);
+
+    @Query("select u from UserEntity u where u.username like concat('%', :keyword, '%') and u <> :user")
+    Page<UserEntity> findAllByUsernameContain(@Param("keyword") String username,
+                                              @Param("user") UserEntity user,
+                                              Pageable pageable);
+
 }

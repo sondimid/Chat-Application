@@ -57,4 +57,23 @@ public class RoomController {
                 roomService.getAllRoomsByMember(pageable)
         );
     }
+
+    @GetMapping("/{keyword}")
+    public Object getRoomByKeyword(@PathVariable String keyword) {
+        return ResponseUtil.buildResponse(
+                HttpStatus.OK,
+                Message.GET_SUCCESS,
+                roomService.getAllRoomByKeyword(keyword)
+        );
+    }
+
+    @GetMapping("/message/{id}")
+    public Object getMessageByRoom(@PathVariable Long id) {
+        return ResponseUtil.buildResponse(
+                HttpStatus.OK,
+                Message.GET_SUCCESS,
+                roomService.getMessageByRoom(id)
+        );
+    }
+
 }

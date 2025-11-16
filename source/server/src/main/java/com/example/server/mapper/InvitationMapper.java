@@ -16,3 +16,4 @@ public interface InvitationMapper {
 
     List<InvitationResponse> toResponseList(List<InvitationEntity> invitationEntities);
 }
+

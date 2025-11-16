@@ -116,13 +116,10 @@ client
 │  └─ setupTests.js
 └─ tailwind.config.js
 
----
+```
 
 ## 📝 GHI CHÚ
 
 - Đảm bảo server đã chạy trước khi khởi động client
 - Mặc định kết nối đến `http://localhost:8080`
-```
-
-
 ```

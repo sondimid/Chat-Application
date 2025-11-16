@@ -36,4 +36,6 @@ logging:
     org.springframework.security.authentication: DEBUG
     org.springframework.security.messaging.web.socket: DEBUG
     org.springframework.web.socket.server: DEBUG
+    org.springframework.messaging.simp: DEBUG
+    org.springframework.web.socket: DEBUG
 

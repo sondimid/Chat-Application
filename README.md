@@ -8,9 +8,9 @@
 
 | STT | Họ và Tên | MSSV | Email | Đóng góp |
 |-----|-----------|------|-------|----------|
-| 1 | Đào Ngọc Sơn | B22DCCN689 | daongocson12022004@gmail.com | ... |
-| 2 | Nguyễn Văn Tiến | B22DCCN725 | tien041004@gmail.com | ... |
-| 3 | Ngô Hồng Phúc | B22CCCN629 | phuctruykichcf@gmail.com| ... |
+| 1 | Đào Ngọc Sơn | B22DCCN689 | daongocson12022004@gmail.com | Client + Server|
+| 2 | Nguyễn Văn Tiến | B22DCCN725 | tien041004@gmail.com | Server |
+| 3 | Ngô Hồng Phúc | B22CCCN629 | phuctruykichcf@gmail.com| Server |
 
 **Tên nhóm:** Nhóm 19 – Lập trình mạng  
 **Chủ đề đã đăng ký:** Chat Application Real-time

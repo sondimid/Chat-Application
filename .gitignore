@@ -3,3 +3,5 @@
 /source/server/*.gitignore
 /source/client/node_modules/*.
 /source/client/.vscode
+/source/.idea
+.idea/

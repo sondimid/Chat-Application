@@ -51,7 +51,7 @@ client  <-->  server  <-->  (database / redis)
 
 **Sơ đồ hệ thống:**
 
-![alt text](image.png)
+![alt text](statics/diagram.png)
 
 ---
 
@@ -110,13 +110,13 @@ npm start
 > Đưa ảnh chụp kết quả hoặc mô tả log chạy thử.
 > 
 # Chat Person to Person
-![img.png](img.png)![Demo Result](./statics/result.png)
+![img.png](statics/img.png)![Demo Result](./statics/result.png)
 
 # Chat Group
-![img_1.png](img_1.png)
+![img_1.png](statics/img_1.png)
 
 #Log Server
-![img_2.png](img_2.png)
+![img_2.png](statics/img_2.png)
 ---
 
 ## 🧩 CẤU TRÚC DỰ ÁN
